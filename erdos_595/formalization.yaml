@@ -1,0 +1,107 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: 'Erdos Problem 595: Finite Multicolor Edge Ramsey Theorem for K4-Free Graphs'
+  description: Lean 4 formalization of the result that for every positive integer n, some finite
+    K4-free graph is not the union of n triangle-free graphs. Folkman proved the two-color edge case
+    in 1970, and Nešetřil and Rödl extended it to arbitrarily many edge colors.
+  authors:
+  - znhjsnb
+  license: Apache-2.0
+  responsible_maintainers:
+  - znhjsnb
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C35
+  - 05D10
+sources:
+- title: The Ramsey property for graphs with forbidden complete subgraphs
+  authors:
+  - Jaroslav Nešetřil
+  - Vojtěch Rödl
+  type: paper
+  id: https://doi.org/10.1016/0095-8956(76)90015-0
+  location: 'Theorem 1, Journal of Combinatorial Theory, Series B 20 (1976), 243–249'
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: The triangle case of the finite edge Ramsey theorem gives a K4-free graph for every
+    positive number of colors. A cover by triangle-free graphs would give an edge coloring
+    without a monochromatic triangle.
+- title: Graphs with monochromatic complete subgraphs in every edge coloring
+  authors:
+  - Jon Folkman
+  type: paper
+  id: https://doi.org/10.1137/0118004
+  location: 'SIAM Journal on Applied Mathematics 18 (1970), 19–24'
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: Folkman's two-color edge theorem for triangles gives the n = 2 instance of
+    Erdos595.erdos_595.variants.folkman_finite.
+- title: Erdős Problem 595
+  id: https://www.erdosproblems.com/595
+  type: web discussion
+  location: erdosproblems.com/595
+  relationship: background
+  author_endorsement: not-contacted
+  note: Poses the open problem of finding an infinite K4-free graph that cannot be covered
+    by countably many triangle-free graphs and discusses its finite analogue.
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures
+  relationship: builds-on
+  note: Formalizes Erdos595.erdos_595.variants.folkman_finite from FormalConjectures/ErdosProblems/595.lean.
+status:
+  scope: Proves Erdos595.erdos_595.variants.folkman_finite in full without sorry or nonstandard axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - gpt-6.2-astra
+    framework: OpenAI Codex CLI
+    tool_setup: Automated Lean 4 proof synthesis and cleanup pipeline using OpenAI Codex CLI (gpt-6.2-astra)
+      to generate and repair Solution.lean against the frozen FormalConjectures target (FormalConjectures/ErdosProblems/595.lean)
+      over Mathlib, followed by remote Lean compilation verification and Palomar Lake Comparator checking
+      (nanoda + con-ron) allowing only standard axioms (propext, Classical.choice, Quot.sound). Per-problem
+      intermediate attempt transcripts and any unrecorded earlier draft provenance are unavailable.
+    cost:
+      wall_time: unavailable (not tracked per problem)
+      spend_usd: unavailable (subscription usage, not tracked per problem)
+      hardware: local orchestration + cloud Lean verification
+    prompting_notes: Instructed Codex CLI (gpt-6.2-astra) to prove the frozen Challenge theorem(s) without
+      sorry, exact?, native_decide, or nonstandard axioms; exact per-run prompts are unavailable.
+  notes: Automated proof generation and repair used OpenAI Codex CLI (gpt-6.2-astra), with Lean build
+    checks and Palomar Lake Comparator verification (nanoda + con-ron). Completed human checks prior to
+    submission were limited to maintainer znhjsnb verifying statement alignment against FormalConjectures/ErdosProblems/595.lean,
+    checking that Solution.lean uses no sorry, exact?, native_decide, or custom axioms, and preparing
+    repository metadata. No independent human mathematical peer review or human editorial review has been
+    completed; any upstream google-deepmind/formal-conjectures PR review is only a potential planned step
+    and has not taken place. Palomar editorial review and verification are automated.
+fidelity:
+  divergences: None known. Uses the exact theorem signature(s) from FormalConjectures/ErdosProblems/595.lean.
+review:
+  status: self-assessed
+  reviewers:
+  - znhjsnb
+  notes: 'Completed pre-submission checking by maintainer znhjsnb only (self-assessment, not independent
+    human peer review): verified statement signature alignment with FormalConjectures/ErdosProblems/595.lean,
+    checked Solution.lean for zero sorry, exact?, native_decide, or nonstandard axioms, and assembled
+    submission metadata. Any external human review (e.g., future upstream formal-conjectures PR review)
+    is planned/optional and not yet completed. Palomar mechanical verification and editorial review are
+    automated.'
+alignment:
+  namespace: Erdos595
+  statements:
+  - source: FormalConjectures/ErdosProblems/595.lean::Erdos595.erdos_595.variants.folkman_finite
+    lean: Erdos595.erdos_595.variants.folkman_finite
+    module: Challenge
+    status: proved
+    note: Exact statement match to FormalConjectures/ErdosProblems/595.lean.
+acknowledgements: Lean 4, Mathlib, Thomas Bloom's Erdos Problems database (where applicable), and the
+  Google DeepMind Formal Conjectures repository.

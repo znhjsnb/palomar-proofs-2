@@ -1,0 +1,106 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: 'Erdos Problem 43 (Part II): Disjoint Difference Sidon Sets'
+  description: Lean 4 formalization of Erdos Problem 43 Part II disproving the equal-cardinality bound
+    on pairs of Sidon sets with disjoint difference sets.
+  authors:
+  - znhjsnb
+  license: Apache-2.0
+  responsible_maintainers:
+  - znhjsnb
+classification:
+  arxiv:
+  - math.CO
+  - math.NT
+  msc2020:
+  - 05C35
+  - 05D10
+  - 11B75
+  - 11N99
+sources:
+- title: Negative answer to Erdős Problem 43, Part II
+  authors:
+  - Kevin Barreto
+  id: https://www.erdosproblems.com/forum/thread/43
+  type: web discussion
+  location: Barreto's solution post in the Erdős Problem 43 discussion
+  relationship: independently-proves
+  author_endorsement: not-contacted
+  note: Erdos43.erdos_43.parts.ii proves Barreto's negative answer that no fixed proportional
+    improvement holds for equal-sized Sidon sets with disjoint nonzero differences.
+- title: Solving a linear equation in a set of integers I
+  authors:
+  - Imre Z. Ruzsa
+  id: https://doi.org/10.4064/aa-65-3-259-282
+  type: paper
+  location: Acta Arithmetica 65 (1993), Theorem 4.4
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: The Lean proof splits Ruzsa's modular Sidon set by parity and rescales each half to
+    obtain equal-sized Sidon sets with disjoint nonzero differences.
+- title: 'Erdős Problem #43'
+  id: https://www.erdosproblems.com/43
+  type: web discussion
+  location: erdosproblems.com/43
+  relationship: background
+  author_endorsement: not-contacted
+  note: Records the original question and gives context for the equal-size variant.
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures
+  relationship: builds-on
+  note: Formalizes Erdos43.erdos_43.parts.ii from FormalConjectures/ErdosProblems/43.lean.
+status:
+  scope: Proves Erdos43.erdos_43.parts.ii in full without sorry or nonstandard axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - gpt-6.2-astra
+    framework: OpenAI Codex CLI
+    tool_setup: Automated Lean 4 proof synthesis and cleanup pipeline using OpenAI Codex CLI (gpt-6.2-astra)
+      to generate and repair Solution.lean against the frozen FormalConjectures target (FormalConjectures/ErdosProblems/43.lean)
+      over Mathlib, followed by remote Lean compilation verification and Palomar Lake Comparator checking
+      (nanoda + con-ron) allowing only standard axioms (propext, Classical.choice, Quot.sound). Per-problem
+      intermediate attempt transcripts and any unrecorded earlier draft provenance are unavailable.
+    cost:
+      wall_time: unavailable (not tracked per problem)
+      spend_usd: unavailable (subscription usage, not tracked per problem)
+      hardware: local orchestration + cloud Lean verification
+    prompting_notes: Instructed Codex CLI (gpt-6.2-astra) to prove the frozen Challenge theorem(s) without
+      sorry, exact?, native_decide, or nonstandard axioms; exact per-run prompts are unavailable.
+  notes: Automated proof generation and repair used OpenAI Codex CLI (gpt-6.2-astra), with Lean build
+    checks and Palomar Lake Comparator verification (nanoda + con-ron). Completed human checks prior to
+    submission were limited to maintainer znhjsnb verifying statement alignment against FormalConjectures/ErdosProblems/43.lean,
+    checking that Solution.lean uses no sorry, exact?, native_decide, or custom axioms, and preparing
+    repository metadata. No independent human mathematical peer review or human editorial review has been
+    completed; any upstream google-deepmind/formal-conjectures PR review is only a potential planned step
+    and has not taken place. Palomar editorial review and verification are automated.
+fidelity:
+  divergences: None known. Uses the exact theorem signature(s) from FormalConjectures/ErdosProblems/43.lean.
+review:
+  status: self-assessed
+  reviewers:
+  - znhjsnb
+  notes: 'Completed pre-submission checking by maintainer znhjsnb only (self-assessment, not independent
+    human peer review): verified statement signature alignment with FormalConjectures/ErdosProblems/43.lean,
+    checked Solution.lean for zero sorry, exact?, native_decide, or nonstandard axioms, and assembled
+    submission metadata. Any external human review (e.g., future upstream formal-conjectures PR review)
+    is planned/optional and not yet completed. Palomar mechanical verification and editorial review are
+    automated.'
+alignment:
+  namespace: Erdos43
+  statements:
+  - source: FormalConjectures/ErdosProblems/43.lean::Erdos43.erdos_43.parts.ii
+    lean: Erdos43.erdos_43.parts.ii
+    module: Challenge
+    status: proved
+    note: Exact statement match to FormalConjectures/ErdosProblems/43.lean.
+acknowledgements: Lean 4, Mathlib, Thomas Bloom's Erdos Problems database (where applicable), and the
+  Google DeepMind Formal Conjectures repository.

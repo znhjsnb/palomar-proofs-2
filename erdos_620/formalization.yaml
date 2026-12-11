@@ -1,0 +1,120 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: 'Erdos Problem 620: Triangle-Free Induced Subgraph Exponent 1/2 Variant'
+  description: Lean 4 formalization of erdos_620.variants.exponent_half on largest triangle-free induced
+    subgraphs of K4-free graphs.
+  authors:
+  - znhjsnb
+  license: Apache-2.0
+  responsible_maintainers:
+  - znhjsnb
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C35
+  - 05D10
+sources:
+- title: K₄-free graphs without large induced triangle-free subgraphs
+  authors:
+  - Guy Wolfovitz
+  id: https://doi.org/10.1007/s00493-013-2845-x
+  type: paper
+  location: Combinatorica 33 (2013), Theorem 1.1 and the ensuing asymptotic consequence
+  relationship: independently-proves
+  author_endorsement: not-contacted
+  note: Wolfovitz's upper bound and the known lower bounds give the exponent 1/2 asymptotic that Lean independently proves.
+- title: Graphs without large triangle free subgraphs
+  authors:
+  - Béla Bollobás
+  - H. R. Hind
+  type: paper
+  location: Discrete Mathematics 87 (1991), Theorem 1
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: Their square-root lower bound implies the eventual n^(1/2 - ε) lower inequality in Lean.
+- title: On the independence number of sparse graphs
+  authors:
+  - James B. Shearer
+  id: https://doi.org/10.1002/rsa.3240070305
+  type: paper
+  location: Random Structures & Algorithms 7 (1995), Corollary 1
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: Shearer's independence-number bound, combined with triangle-free neighborhoods in K₄-free graphs, implies the Lean lower inequality.
+- title: On the order of the classical Erdős–Rogers functions
+  authors:
+  - Dhruv Mubayi
+  - Jacques Verstraete
+  id: https://doi.org/10.1112/blms.13214
+  type: paper
+  location: Bulletin of the London Mathematical Society 57 (2025), 582–598
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: Their O(√n log n) bound for the K₄-free case implies the eventual n^(1/2 + ε) upper inequality in Lean.
+- title: Erdős Problem 620
+  id: https://www.erdosproblems.com/620
+  type: web discussion
+  location: erdosproblems.com/620
+  relationship: background
+  author_endorsement: not-contacted
+  note: Poses the original question about the order of growth of the Erdős–Rogers function for K₄-free graphs and summarizes the known bounds.
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures
+  relationship: builds-on
+  note: Formalizes Erdos620.erdos_620.variants.exponent_half from FormalConjectures/ErdosProblems/620.lean.
+status:
+  scope: Proves Erdos620.erdos_620.variants.exponent_half in full without sorry or nonstandard axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - gpt-6.2-astra
+    framework: OpenAI Codex CLI
+    tool_setup: Automated Lean 4 proof synthesis and cleanup pipeline using OpenAI Codex CLI (gpt-6.2-astra)
+      to generate and repair Solution.lean against the frozen FormalConjectures target (FormalConjectures/ErdosProblems/620.lean)
+      over Mathlib, followed by remote Lean compilation verification and Palomar Lake Comparator checking
+      (nanoda + con-ron) allowing only standard axioms (propext, Classical.choice, Quot.sound). Per-problem
+      intermediate attempt transcripts and any unrecorded earlier draft provenance are unavailable.
+    cost:
+      wall_time: unavailable (not tracked per problem)
+      spend_usd: unavailable (subscription usage, not tracked per problem)
+      hardware: local orchestration + cloud Lean verification
+    prompting_notes: Instructed Codex CLI (gpt-6.2-astra) to prove the frozen Challenge theorem(s) without
+      sorry, exact?, native_decide, or nonstandard axioms; exact per-run prompts are unavailable.
+  notes: Automated proof generation and repair used OpenAI Codex CLI (gpt-6.2-astra), with Lean build
+    checks and Palomar Lake Comparator verification (nanoda + con-ron). Completed human checks prior to
+    submission were limited to maintainer znhjsnb verifying statement alignment against FormalConjectures/ErdosProblems/620.lean,
+    checking that Solution.lean uses no sorry, exact?, native_decide, or custom axioms, and preparing
+    repository metadata. No independent human mathematical peer review or human editorial review has been
+    completed; any upstream google-deepmind/formal-conjectures PR review is only a potential planned step
+    and has not taken place. Palomar editorial review and verification are automated.
+fidelity:
+  divergences: None known. Uses the exact theorem signature(s) from FormalConjectures/ErdosProblems/620.lean.
+review:
+  status: self-assessed
+  reviewers:
+  - znhjsnb
+  notes: 'Completed pre-submission checking by maintainer znhjsnb only (self-assessment, not independent
+    human peer review): verified statement signature alignment with FormalConjectures/ErdosProblems/620.lean,
+    checked Solution.lean for zero sorry, exact?, native_decide, or nonstandard axioms, and assembled
+    submission metadata. Any external human review (e.g., future upstream formal-conjectures PR review)
+    is planned/optional and not yet completed. Palomar mechanical verification and editorial review are
+    automated.'
+alignment:
+  namespace: Erdos620
+  statements:
+  - source: FormalConjectures/ErdosProblems/620.lean::Erdos620.erdos_620.variants.exponent_half
+    lean: Erdos620.erdos_620.variants.exponent_half
+    module: Challenge
+    status: proved
+    note: Exact statement match to FormalConjectures/ErdosProblems/620.lean.
+acknowledgements: Lean 4, Mathlib, Thomas Bloom's Erdos Problems database (where applicable), and the
+  Google DeepMind Formal Conjectures repository.

@@ -1,0 +1,99 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: 'Erdos Problem 214: EGMRSS Bounds 3 <= k <= 10^12'
+  description: Lean 4 formalization of the Erdos-Graham-Montgomery-Rothschild-Spencer-Straus bounds 3
+    <= k <= 10^12, where k is the largest integer such that the red complement of every blue subset of R^2
+    with no pair of points at distance 1 contains a congruent copy of every k-point configuration.
+  authors:
+  - znhjsnb
+  license: Apache-2.0
+  responsible_maintainers:
+  - znhjsnb
+classification:
+  arxiv:
+  - math.CO
+  - math.MG
+  msc2020:
+  - 05D10
+  - 52C10
+sources:
+- title: Euclidean Ramsey Theorems, II
+  authors:
+  - P. Erdős
+  - R. L. Graham
+  - P. Montgomery
+  - B. L. Rothschild
+  - J. Spencer
+  - E. G. Straus
+  type: paper
+  id: https://users.renyi.hu/~p_erdos/1975-11.pdf
+  location: Infinite and Finite Sets, Vol. I (1975), Section 2, Theorem 3 and the lattice counterexample
+  relationship: independently-proves
+  author_endorsement: not-contacted
+  note: The Lean theorem independently proves the planar bounds 3 <= k <= 10^12, corresponding to
+    the paper's three-point guarantee and its lattice counterexample for the upper bound.
+- title: Erdős Problem 214
+  id: https://www.erdosproblems.com/214
+  type: web post
+  relationship: background
+  author_endorsement: not-contacted
+  note: Provides the original unit-square question and context for the bounds on k.
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures
+  relationship: builds-on
+  note: Formalizes Erdos214.erdos_214.variants.egmrss from FormalConjectures/ErdosProblems/214.lean.
+status:
+  scope: Proves Erdos214.erdos_214.variants.egmrss in full without sorry or nonstandard axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - gpt-6.2-astra
+    framework: OpenAI Codex CLI
+    tool_setup: Automated Lean 4 proof synthesis and cleanup pipeline using OpenAI Codex CLI (gpt-6.2-astra)
+      to generate and repair Solution.lean against the frozen FormalConjectures target (FormalConjectures/ErdosProblems/214.lean)
+      over Mathlib, followed by remote Lean v4.33.1 compilation verification and Lake Comparator checking
+      (nanoda + con-ron) allowing only standard axioms (propext, Classical.choice, Quot.sound). Per-problem
+      intermediate attempt transcripts and any unrecorded earlier draft provenance are unavailable.
+    cost:
+      wall_time: unavailable (not tracked per problem)
+      spend_usd: unavailable (subscription usage, not tracked per problem)
+      hardware: local orchestration + cloud Lean v4.33.1 verification
+    prompting_notes: Instructed Codex CLI (gpt-6.2-astra) to prove the frozen Challenge theorem without
+      sorry, exact?, native_decide, or nonstandard axioms; exact per-run prompts are unavailable.
+  notes: Automated proof generation and repair used OpenAI Codex CLI (gpt-6.2-astra), with Lean v4.33.1
+    build checks and Palomar Lake Comparator verification (nanoda + con-ron). Completed human checks prior
+    to submission were limited to maintainer znhjsnb verifying statement alignment against FormalConjectures/ErdosProblems/214.lean,
+    checking that Solution.lean uses no sorry, exact?, native_decide, or custom axioms, and preparing
+    repository metadata. No independent human mathematical peer review or human editorial review has been
+    completed; any upstream google-deepmind/formal-conjectures PR review is only a potential planned step
+    and has not taken place. Palomar editorial review and verification are automated.
+fidelity:
+  divergences: None known. Uses the exact theorem signature from FormalConjectures/ErdosProblems/214.lean.
+review:
+  status: self-assessed
+  reviewers:
+  - znhjsnb
+  notes: 'Completed pre-submission checking by maintainer znhjsnb only (self-assessment, not independent
+    human peer review): verified statement signature alignment with FormalConjectures/ErdosProblems/214.lean,
+    checked Solution.lean for zero sorry, exact?, native_decide, or nonstandard axioms, and assembled
+    submission metadata. Any external human review (e.g., future upstream formal-conjectures PR review)
+    is planned/optional and not yet completed. Palomar mechanical verification and editorial review are
+    automated.'
+alignment:
+  namespace: Erdos214
+  statements:
+  - source: FormalConjectures/ErdosProblems/214.lean::Erdos214.erdos_214.variants.egmrss
+    lean: Erdos214.erdos_214.variants.egmrss
+    module: Challenge
+    status: proved
+    note: Exact statement match to FormalConjectures/ErdosProblems/214.lean.
+acknowledgements: Lean 4, Mathlib, Thomas Bloom's Erdos Problems database, and the Google DeepMind Formal
+  Conjectures repository.

@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos214.erdos_214.variants.juhasz_twelve_points"
+  ],
+  "definition_names": [
+    "Erdos214.UnitDistanceAvoiding",
+    "Erdos214.HasRedCopies"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

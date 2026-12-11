@@ -1,0 +1,122 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: 'Erdos Problem 1048: Diameters of Connected Components of Polynomial Lemniscates'
+  description: 'Lean 4 formalization of three Pommerenke bounds for a monic, nonconstant complex
+    polynomial f whose roots all have modulus at most r. For 0 < r <= 1, some connected component
+    of {|f(z)| < 1} has diameter strictly greater than 2 - r. The connected component containing zero
+    in {|f(z)| <= 1} has diameter strictly greater than 2 - r^2 for (sqrt(5) - 1)/2 <= r <= 1 and
+    strictly greater than 1/r for 1/2 < r <= (sqrt(5) - 1)/2.'
+  authors:
+  - znhjsnb
+  license: Apache-2.0
+  responsible_maintainers:
+  - znhjsnb
+classification:
+  arxiv:
+  - math.CV
+  msc2020:
+  - 30C10
+  - 30C15
+sources:
+- title: On metric properties of complex polynomials
+  authors:
+  - Christian Pommerenke
+  id: https://doi.org/10.1307/mmj/1028998561
+  type: paper
+  location: 'Theorem 3 and Remark 3, Michigan Mathematical Journal 8 (1961), p. 99'
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: >-
+    The Lean theorems diam_gt_two_sub_sq and diam_gt_inv_r prove the 2 - r^2 and 1/r
+    bounds in Theorem 3 for the component containing zero in the closed unit sublevel
+    set. The theorem r_le_one proves the strict open-sublevel-set variant of the
+    2 - r bound discussed in Remark 3.
+- title: Metric properties of polynomials
+  authors:
+  - Paul Erdős
+  - Fritz Herzog
+  - George Piranian
+  id: https://doi.org/10.1007/BF02790232
+  type: paper
+  location: "Problem 7, Journal d'Analyse Mathématique 6 (1958), p. 142"
+  relationship: background
+  author_endorsement: not-contacted
+  note: Problem 7 poses the original question about the 2 - r diameter bound for a component of the open unit sublevel set.
+- title: 'Erdos Problem 1048: Diameters of Connected Components of Polynomial Lemniscates'
+  id: https://www.erdosproblems.com/1048
+  type: web discussion
+  location: erdosproblems.com/1048
+  relationship: background
+  author_endorsement: not-contacted
+  note: The problem list records the original open question and summarizes its resolution.
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures
+  relationship: builds-on
+  note: Formalizes Erdos1048.erdos_1048.variants.r_le_one, Erdos1048.erdos_1048.variants.diam_gt_two_sub_sq,
+    Erdos1048.erdos_1048.variants.diam_gt_inv_r from FormalConjectures/ErdosProblems/1048.lean.
+status:
+  scope: Proves Erdos1048.erdos_1048.variants.r_le_one, Erdos1048.erdos_1048.variants.diam_gt_two_sub_sq,
+    Erdos1048.erdos_1048.variants.diam_gt_inv_r in full without sorry or nonstandard axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - gpt-6.2-astra
+    framework: OpenAI Codex CLI
+    tool_setup: Automated Lean 4 proof synthesis and cleanup pipeline using OpenAI Codex CLI (gpt-6.2-astra)
+      to generate and repair Solution.lean against the frozen FormalConjectures target (FormalConjectures/ErdosProblems/1048.lean)
+      over Mathlib, followed by remote Lean compilation verification and Palomar Lake Comparator checking
+      (nanoda + con-ron) allowing only standard axioms (propext, Classical.choice, Quot.sound). Per-problem
+      intermediate attempt transcripts and any unrecorded earlier draft provenance are unavailable.
+    cost:
+      wall_time: unavailable (not tracked per problem)
+      spend_usd: unavailable (subscription usage, not tracked per problem)
+      hardware: local orchestration + cloud Lean verification
+    prompting_notes: Instructed Codex CLI (gpt-6.2-astra) to prove the frozen Challenge theorem(s) without
+      sorry, exact?, native_decide, or nonstandard axioms; exact per-run prompts are unavailable.
+  notes: Automated proof generation and repair used OpenAI Codex CLI (gpt-6.2-astra), with Lean build
+    checks and Palomar Lake Comparator verification (nanoda + con-ron). Completed human checks prior to
+    submission were limited to maintainer znhjsnb verifying statement alignment against FormalConjectures/ErdosProblems/1048.lean,
+    checking that Solution.lean uses no sorry, exact?, native_decide, or custom axioms, and preparing
+    repository metadata. No independent human mathematical peer review or human editorial review has been
+    completed; any upstream google-deepmind/formal-conjectures PR review is only a potential planned step
+    and has not taken place. Palomar editorial review and verification are automated.
+fidelity:
+  divergences: None known. Uses the exact theorem signature(s) from FormalConjectures/ErdosProblems/1048.lean.
+review:
+  status: self-assessed
+  reviewers:
+  - znhjsnb
+  notes: 'Completed pre-submission checking by maintainer znhjsnb only (self-assessment, not independent
+    human peer review): verified statement signature alignment with FormalConjectures/ErdosProblems/1048.lean,
+    checked Solution.lean for zero sorry, exact?, native_decide, or nonstandard axioms, and assembled
+    submission metadata. Any external human review (e.g., future upstream formal-conjectures PR review)
+    is planned/optional and not yet completed. Palomar mechanical verification and editorial review are
+    automated.'
+alignment:
+  namespace: Erdos1048
+  statements:
+  - source: FormalConjectures/ErdosProblems/1048.lean::Erdos1048.erdos_1048.variants.r_le_one
+    lean: Erdos1048.erdos_1048.variants.r_le_one
+    module: Challenge
+    status: proved
+    note: Exact statement match to FormalConjectures/ErdosProblems/1048.lean.
+  - source: FormalConjectures/ErdosProblems/1048.lean::Erdos1048.erdos_1048.variants.diam_gt_two_sub_sq
+    lean: Erdos1048.erdos_1048.variants.diam_gt_two_sub_sq
+    module: Challenge
+    status: proved
+    note: Exact statement match to FormalConjectures/ErdosProblems/1048.lean.
+  - source: FormalConjectures/ErdosProblems/1048.lean::Erdos1048.erdos_1048.variants.diam_gt_inv_r
+    lean: Erdos1048.erdos_1048.variants.diam_gt_inv_r
+    module: Challenge
+    status: proved
+    note: Exact statement match to FormalConjectures/ErdosProblems/1048.lean.
+acknowledgements: Lean 4, Mathlib, Thomas Bloom's Erdos Problems database (where applicable), and the
+  Google DeepMind Formal Conjectures repository.

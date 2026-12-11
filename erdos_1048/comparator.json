@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos1048.erdos_1048.variants.r_le_one",
+    "Erdos1048.erdos_1048.variants.diam_gt_two_sub_sq",
+    "Erdos1048.erdos_1048.variants.diam_gt_inv_r"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

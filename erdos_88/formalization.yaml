@@ -1,0 +1,108 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: 'Erdos Problem 88: Erdos-McKay Variant on Induced Subgraph Edge Counts'
+  description: Lean 4 formalization of erdos_88.variants.erdos_mckay. For every epsilon > 0, there is a delta > 0
+    such that each n-vertex graph with clique and independence numbers both less than epsilon * log n has
+    an induced subgraph with exactly m edges for each integer m from 0 through floor(delta * (log n)^2).
+  authors:
+  - znhjsnb
+  license: Apache-2.0
+  responsible_maintainers:
+  - znhjsnb
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C35
+  - 05D10
+sources:
+- title: Some of my favourite problems in various branches of combinatorics
+  authors:
+  - Paul Erdős
+  id: https://lematematiche.dmi.unict.it/index.php/lematematiche/article/view/587
+  type: paper
+  location: Le Matematiche 47(2), item 12, p. 234
+  relationship: independently-proves
+  author_endorsement: not-contacted
+  note: Erdős reports the joint result with Brendan McKay for graphs with a quadratic edge-density
+    lower bound. The Lean theorem independently proves the same logarithmic-squared edge-count
+    range from the clique and independence bounds alone.
+- title: Anticoncentration in Ramsey graphs and a proof of the Erdős-McKay conjecture
+  authors:
+  - Matthew Kwan
+  - Ashwin Sah
+  - Lisa Sauermann
+  - Mehtaab Sawhney
+  id: https://arxiv.org/abs/2208.02874
+  type: paper
+  location: Forum of Mathematics, Pi 11 (2023), e21, Theorem 1.1 and footnote 2
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: The Lean statement follows by restricting the quadratic edge-count range deduced
+    in footnote 2 from Theorem 1.1 to a logarithmic-squared range.
+- title: Erdős Problems, Problem 88
+  id: https://www.erdosproblems.com/88
+  type: web discussion
+  location: erdosproblems.com/88
+  relationship: background
+  author_endorsement: not-contacted
+  note: Provides the original conjecture and its context, including the earlier logarithmic-squared bound.
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures
+  relationship: builds-on
+  note: Formalizes Erdos88.erdos_88.variants.erdos_mckay from FormalConjectures/ErdosProblems/88.lean.
+status:
+  scope: Proves Erdos88.erdos_88.variants.erdos_mckay in full without sorry or nonstandard axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - gpt-6.2-astra
+    framework: OpenAI Codex CLI
+    tool_setup: Automated Lean 4 proof synthesis and cleanup pipeline using OpenAI Codex CLI (gpt-6.2-astra)
+      to generate and repair Solution.lean against the frozen FormalConjectures target (FormalConjectures/ErdosProblems/88.lean)
+      over Mathlib, followed by remote Lean compilation verification and Palomar Lake Comparator checking
+      (nanoda + con-ron) allowing only standard axioms (propext, Classical.choice, Quot.sound). Per-problem
+      intermediate attempt transcripts and any unrecorded earlier draft provenance are unavailable.
+    cost:
+      wall_time: unavailable (not tracked per problem)
+      spend_usd: unavailable (subscription usage, not tracked per problem)
+      hardware: local orchestration + cloud Lean verification
+    prompting_notes: Instructed Codex CLI (gpt-6.2-astra) to prove the frozen Challenge theorem(s) without
+      sorry, exact?, native_decide, or nonstandard axioms; exact per-run prompts are unavailable.
+  notes: Automated proof generation and repair used OpenAI Codex CLI (gpt-6.2-astra), with Lean build
+    checks and Palomar Lake Comparator verification (nanoda + con-ron). Completed human checks prior to
+    submission were limited to maintainer znhjsnb verifying statement alignment against FormalConjectures/ErdosProblems/88.lean,
+    checking that Solution.lean uses no sorry, exact?, native_decide, or custom axioms, and preparing
+    repository metadata. No independent human mathematical peer review or human editorial review has been
+    completed; any upstream google-deepmind/formal-conjectures PR review is only a potential planned step
+    and has not taken place. Palomar editorial review and verification are automated.
+fidelity:
+  divergences: None known. Uses the exact theorem signature(s) from FormalConjectures/ErdosProblems/88.lean.
+review:
+  status: self-assessed
+  reviewers:
+  - znhjsnb
+  notes: 'Completed pre-submission checking by maintainer znhjsnb only (self-assessment, not independent
+    human peer review): verified statement signature alignment with FormalConjectures/ErdosProblems/88.lean,
+    checked Solution.lean for zero sorry, exact?, native_decide, or nonstandard axioms, and assembled
+    submission metadata. Any external human review (e.g., future upstream formal-conjectures PR review)
+    is planned/optional and not yet completed. Palomar mechanical verification and editorial review are
+    automated.'
+alignment:
+  namespace: Erdos88
+  statements:
+  - source: FormalConjectures/ErdosProblems/88.lean::Erdos88.erdos_88.variants.erdos_mckay
+    lean: Erdos88.erdos_88.variants.erdos_mckay
+    module: Challenge
+    status: proved
+    note: Exact statement match to FormalConjectures/ErdosProblems/88.lean.
+acknowledgements: Lean 4, Mathlib, Thomas Bloom's Erdos Problems database (where applicable), and the
+  Google DeepMind Formal Conjectures repository.

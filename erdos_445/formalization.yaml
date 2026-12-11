@@ -1,0 +1,113 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: 'Erdos Problem 445: Heilbronn Variant on Modular Residues of Primes'
+  description: Lean 4 formalization of erdos_445.variants.heilbronn on prime intervals and modular residues.
+  authors:
+  - znhjsnb
+  license: Apache-2.0
+  responsible_maintainers:
+  - znhjsnb
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11B75
+  - 11N99
+sources:
+- title: Incomplete Kloosterman sums and multiplicative inverses in short intervals
+  authors:
+  - Tim Browning
+  - Alan Haynes
+  type: paper
+  id: https://doi.org/10.1142/S1793042112501448
+  location: Theorem 1 (J = 1), International Journal of Number Theory 9 (2013), 481–486
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: >-
+    The equal-interval case, applied to a subinterval within one residue period, gives
+    inverse pairs in every interval (n, n + p^c) for fixed c > 3/4 and sufficiently large
+    primes p. This implies the existential threshold in the Lean statement.
+- title: Old and new problems and results in combinatorial number theory
+  authors:
+  - Paul Erdős
+  - Ronald L. Graham
+  type: book
+  id: https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=85
+  location: Monographies de L'Enseignement Mathématique 28 (1980), p. 89
+  relationship: background
+  author_endorsement: not-contacted
+  note: Records the interval problem and attributes the case with c sufficiently close to 1 to Heilbronn's unpublished proof.
+- title: Arithmetic applications of Kloosterman sums
+  authors:
+  - D. R. Heath-Brown
+  type: paper
+  location: An elementary problem, Nieuw Archief voor Wiskunde (5) 1 (2000), p. 382
+  relationship: background
+  author_endorsement: not-contacted
+  note: Gives a related Kloosterman-sum estimate for the congruence in intervals starting at 1.
+- title: Erdős Problem 445
+  id: https://www.erdosproblems.com/445
+  type: web discussion
+  location: erdosproblems.com/445
+  relationship: background
+  author_endorsement: not-contacted
+  note: States the original question for c > 1/2 and provides context for Heilbronn's partial result.
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures
+  relationship: builds-on
+  note: Formalizes Erdos445.erdos_445.variants.heilbronn from FormalConjectures/ErdosProblems/445.lean.
+status:
+  scope: Proves Erdos445.erdos_445.variants.heilbronn in full without sorry or nonstandard axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - gpt-6.2-astra
+    framework: OpenAI Codex CLI
+    tool_setup: Automated Lean 4 proof synthesis and cleanup pipeline using OpenAI Codex CLI (gpt-6.2-astra)
+      to generate and repair Solution.lean against the frozen FormalConjectures target (FormalConjectures/ErdosProblems/445.lean)
+      over Mathlib, followed by remote Lean compilation verification and Palomar Lake Comparator checking
+      (nanoda + con-ron) allowing only standard axioms (propext, Classical.choice, Quot.sound). Per-problem
+      intermediate attempt transcripts and any unrecorded earlier draft provenance are unavailable.
+    cost:
+      wall_time: unavailable (not tracked per problem)
+      spend_usd: unavailable (subscription usage, not tracked per problem)
+      hardware: local orchestration + cloud Lean verification
+    prompting_notes: Instructed Codex CLI (gpt-6.2-astra) to prove the frozen Challenge theorem(s) without
+      sorry, exact?, native_decide, or nonstandard axioms; exact per-run prompts are unavailable.
+  notes: Automated proof generation and repair used OpenAI Codex CLI (gpt-6.2-astra), with Lean build
+    checks and Palomar Lake Comparator verification (nanoda + con-ron). Completed human checks prior to
+    submission were limited to maintainer znhjsnb verifying statement alignment against FormalConjectures/ErdosProblems/445.lean,
+    checking that Solution.lean uses no sorry, exact?, native_decide, or custom axioms, and preparing
+    repository metadata. No independent human mathematical peer review or human editorial review has been
+    completed; any upstream google-deepmind/formal-conjectures PR review is only a potential planned step
+    and has not taken place. Palomar editorial review and verification are automated.
+fidelity:
+  divergences: None known. Uses the exact theorem signature(s) from FormalConjectures/ErdosProblems/445.lean.
+review:
+  status: self-assessed
+  reviewers:
+  - znhjsnb
+  notes: 'Completed pre-submission checking by maintainer znhjsnb only (self-assessment, not independent
+    human peer review): verified statement signature alignment with FormalConjectures/ErdosProblems/445.lean,
+    checked Solution.lean for zero sorry, exact?, native_decide, or nonstandard axioms, and assembled
+    submission metadata. Any external human review (e.g., future upstream formal-conjectures PR review)
+    is planned/optional and not yet completed. Palomar mechanical verification and editorial review are
+    automated.'
+alignment:
+  namespace: Erdos445
+  statements:
+  - source: FormalConjectures/ErdosProblems/445.lean::Erdos445.erdos_445.variants.heilbronn
+    lean: Erdos445.erdos_445.variants.heilbronn
+    module: Challenge
+    status: proved
+    note: Exact statement match to FormalConjectures/ErdosProblems/445.lean.
+acknowledgements: Lean 4, Mathlib, Thomas Bloom's Erdos Problems database (where applicable), and the
+  Google DeepMind Formal Conjectures repository.

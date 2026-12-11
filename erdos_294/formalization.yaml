@@ -1,0 +1,105 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: 'Erdos Problem 294: Erdos-Graham Egyptian Fraction Upper Bound'
+  description: Lean 4 formalization of the Erdos-Graham upper bound for Erdos Problem 294 on least denominators
+    missing unit-fraction representations of 1.
+  authors:
+  - znhjsnb
+  license: Apache-2.0
+  responsible_maintainers:
+  - znhjsnb
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11B75
+  - 11N99
+sources:
+- title: Old and New Problems and Results in Combinatorial Number Theory
+  authors:
+  - Paul Erdős
+  - Ronald L. Graham
+  type: book
+  id: https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf
+  location: Monographies de L'Enseignement Mathématique, no. 28 (1980), p. 35
+  relationship: independently-proves
+  author_endorsement: not-contacted
+  note: The monograph states the upper bound t(N) = O(N / log N) without proof. The Lean theorem proves this bound.
+- title: On Further Questions Regarding Unit Fractions
+  authors:
+  - Yang P. Liu
+  - Mehtaab Sawhney
+  type: paper
+  id: https://doi.org/10.1093/imrn/rnaf382
+  location: International Mathematics Research Notices (2026), no. 2, rnaf382
+  relationship: adapts
+  author_endorsement: not-contacted
+  note: The Lean theorem proves the upper-bound part of Theorem 1.6, proved in Section 4 of arXiv:2404.07113.
+- title: 'Erdős Problem #294'
+  authors:
+  - Thomas F. Bloom
+  id: https://www.erdosproblems.com/294
+  type: web discussion
+  location: erdosproblems.com/294
+  relationship: background
+  author_endorsement: not-contacted
+  note: Records the original problem of estimating t(N) and summarizes the known bounds.
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures
+  relationship: builds-on
+  note: Formalizes Erdos294.erdos_294.variants.erdos_graham_upper from FormalConjectures/ErdosProblems/294.lean.
+status:
+  scope: Proves Erdos294.erdos_294.variants.erdos_graham_upper in full without sorry or nonstandard axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - gpt-6.2-astra
+    framework: OpenAI Codex CLI
+    tool_setup: Automated Lean 4 proof synthesis and cleanup pipeline using OpenAI Codex CLI (gpt-6.2-astra)
+      to generate and repair Solution.lean against the frozen FormalConjectures target (FormalConjectures/ErdosProblems/294.lean)
+      over Mathlib, followed by remote Lean compilation verification and Palomar Lake Comparator checking
+      (nanoda + con-ron) allowing only standard axioms (propext, Classical.choice, Quot.sound). Per-problem
+      intermediate attempt transcripts and any unrecorded earlier draft provenance are unavailable.
+    cost:
+      wall_time: unavailable (not tracked per problem)
+      spend_usd: unavailable (subscription usage, not tracked per problem)
+      hardware: local orchestration + cloud Lean verification
+    prompting_notes: Instructed Codex CLI (gpt-6.2-astra) to prove the frozen Challenge theorem(s) without
+      sorry, exact?, native_decide, or nonstandard axioms; exact per-run prompts are unavailable.
+  notes: Automated proof generation and repair used OpenAI Codex CLI (gpt-6.2-astra), with Lean build
+    checks and Palomar Lake Comparator verification (nanoda + con-ron). Completed human checks prior to
+    submission were limited to maintainer znhjsnb verifying statement alignment against FormalConjectures/ErdosProblems/294.lean,
+    checking that Solution.lean uses no sorry, exact?, native_decide, or custom axioms, and preparing
+    repository metadata. No independent human mathematical peer review or human editorial review has been
+    completed; any upstream google-deepmind/formal-conjectures PR review is only a potential planned step
+    and has not taken place. Palomar editorial review and verification are automated.
+fidelity:
+  divergences: None known. Uses the exact theorem signature(s) from FormalConjectures/ErdosProblems/294.lean.
+review:
+  status: self-assessed
+  reviewers:
+  - znhjsnb
+  notes: 'Completed pre-submission checking by maintainer znhjsnb only (self-assessment, not independent
+    human peer review): verified statement signature alignment with FormalConjectures/ErdosProblems/294.lean,
+    checked Solution.lean for zero sorry, exact?, native_decide, or nonstandard axioms, and assembled
+    submission metadata. Any external human review (e.g., future upstream formal-conjectures PR review)
+    is planned/optional and not yet completed. Palomar mechanical verification and editorial review are
+    automated.'
+alignment:
+  namespace: Erdos294
+  statements:
+  - source: FormalConjectures/ErdosProblems/294.lean::Erdos294.erdos_294.variants.erdos_graham_upper
+    lean: Erdos294.erdos_294.variants.erdos_graham_upper
+    module: Challenge
+    status: proved
+    note: Exact statement match to FormalConjectures/ErdosProblems/294.lean.
+acknowledgements: Lean 4, Mathlib, Thomas Bloom's Erdos Problems database (where applicable), and the
+  Google DeepMind Formal Conjectures repository.

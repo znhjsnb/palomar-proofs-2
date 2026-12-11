@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos126.erdos_126.variants.IsBigO"
+  ],
+  "definition_names": [
+    "Erdos126.IsMaximalAddFactorsCard"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
